@@ -260,7 +260,7 @@ Click **"Clear"** to:
 
 ### Step 1: Access the Formatter
 
-1. Go to [GeoSyncX](https://www.geosyncx.com)
+1. Go to [GeoSyncX](/command-center)
 2. Click the **"Formatter"** tab
 3. You'll see input/output panels
 
@@ -517,9 +517,9 @@ Perfect for:
 
 Stop struggling with minified data. Format it beautifully:
 
-👉 **[Launch Formatter Studio](https://www.geosyncx.com)**
+👉 **[Launch Formatter Studio](/command-center)**
 
-1. Click "Formatter" tab
+1. Open the [Formatter](/tools/formatter)
 2. Paste your JSON, XML, or SOAP
 3. Click "Format"
 4. Get syntax-highlighted, readable output
@@ -532,6 +532,6 @@ Works in seconds. No signup. No cost. No hassle.
 *Readable code is debuggable code. Format first, debug faster.*
 
 **Related Tools:**
-- [Smart To-Do List for Task Tracking](https://www.geosyncx.com)
-- [Timezone Comparison Tool](https://www.geosyncx.com)
-- [Quick Links for Frequent URLs](https://www.geosyncx.com)
+- [Smart To-Do List for Task Tracking](/command-center)
+- [Timezone Comparison Tool](/command-center)
+- [Quick Links for Frequent URLs](/command-center)

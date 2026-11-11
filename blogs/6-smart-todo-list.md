@@ -110,7 +110,7 @@ Only you can see your tasks. Ever.
 
 ### Step 1: Open the Task Tab
 
-1. Go to [GeoSyncX](https://www.geosyncx.com)
+1. Go to [GeoSyncX](/command-center)
 2. Click the **"Smart To-Do"** tab
 3. You'll see the task input and your existing tasks (if any)
 
@@ -404,7 +404,7 @@ Perfect for:
 
 Stop over-complicating your task list. Try GeoSyncX Smart To-Do:
 
-👉 **[Launch Smart To-Do](https://www.geosyncx.com)**
+👉 **[Launch Smart To-Do](/command-center)**
 
 1. Click "Smart To-Do" tab
 2. Type a task
@@ -419,6 +419,6 @@ Zero setup. Zero complexity. Just tasks that get done.
 *Task management should help you work, not become work itself.*
 
 **Related Features:**
-- [Schedule Meetings Across Timezones](https://www.geosyncx.com)
-- [Find Best Meeting Times](https://www.geosyncx.com)
-- [Save Quick Links](https://www.geosyncx.com)
+- [Schedule Meetings Across Timezones](/command-center)
+- [Find Best Meeting Times](/command-center)
+- [Save Quick Links](/command-center)

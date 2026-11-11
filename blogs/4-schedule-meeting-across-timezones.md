@@ -27,7 +27,7 @@ Pick your time once. Everyone's calendar shows their correct local time. No manu
 
 Before scheduling, add all participant locations to GeoSyncX:
 
-1. Go to the "Timezones" tab
+1. Open the [Command Center](/command-center)
 2. Search and add each attendee's timezone
 3. Set YOUR timezone as primary (green pin icon)
 
@@ -339,9 +339,9 @@ This tool is perfect for:
 
 Stop doing timezone math for every meeting invitation:
 
-👉 **[Launch GeoSyncX Meeting Scheduler](https://www.geosyncx.com)**
+👉 **[Launch GeoSyncX Meeting Scheduler](/command-center)**
 
-1. Go to "Timezones" tab
+1. Open the [Command Center](/command-center)
 2. Add all participant timezones
 3. Pick your meeting time
 4. Fill in meeting details
@@ -355,6 +355,6 @@ Stop doing timezone math for every meeting invitation:
 *Scheduling across timezones should be simple. GeoSyncX makes it one-click easy.*
 
 **Related Tools:**
-- [Find Best Meeting Time for Multiple Timezones](https://www.geosyncx.com)
-- [Compare Current Times Across Timezones](https://www.geosyncx.com)
-- [Search Timezones by Phone Code](https://www.geosyncx.com)
+- [Find Best Meeting Time for Multiple Timezones](/command-center)
+- [Compare Current Times Across Timezones](/command-center)
+- [Search Timezones by Phone Code](/command-center)

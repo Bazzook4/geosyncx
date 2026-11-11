@@ -34,7 +34,7 @@ It's marked with a **green pin icon** and appears first in your timezone list.
 
 ### Step 1: Add Your Timezone
 If you haven't already:
-1. Go to the "Timezones" tab in [GeoSyncX](https://www.geosyncx.com)
+1. Open the [Command Center](/command-center)
 2. Search for your city (e.g., "Los Angeles", "London", "Mumbai")
 3. Click to add it to your list
 
@@ -222,7 +222,7 @@ This guide helps with:
 
 ## Quick Start Checklist
 
-- [ ] Open [GeoSyncX](https://www.geosyncx.com)
+- [ ] Open [GeoSyncX](/command-center)
 - [ ] Search for your city/location
 - [ ] Click to add it to your list
 - [ ] Click the green pin icon next to it
@@ -235,6 +235,6 @@ This guide helps with:
 *Your primary timezone is your command center. Set it right, and everything else falls into place.*
 
 **Next Steps:**
-- [Compare Times Across Multiple Timezones](https://www.geosyncx.com)
-- [Schedule Meetings with Automatic Timezone Conversion](https://www.geosyncx.com)
-- [Find the Best Meeting Time for Everyone](https://www.geosyncx.com)
+- [Compare Times Across Multiple Timezones](/command-center)
+- [Schedule Meetings with Automatic Timezone Conversion](/command-center)
+- [Find the Best Meeting Time for Everyone](/command-center)

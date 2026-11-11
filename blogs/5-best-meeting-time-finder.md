@@ -47,7 +47,7 @@ No guessing. No manual conversion. Just instant answers.
 
 First, add all meeting participants to your timezone list:
 
-1. Go to "Timezones" tab
+1. Open the [Command Center](/command-center)
 2. Search and add each person's location
 3. You need **at least 2 timezones** for the finder to work
 
@@ -355,7 +355,7 @@ Perfect for searches like:
 
 Stop playing timezone tetris. Let GeoSyncX find the best meeting times for you:
 
-👉 **[Launch Best Meeting Time Finder](https://www.geosyncx.com)**
+👉 **[Launch Best Meeting Time Finder](/command-center)**
 
 1. Add all participant timezones (Timezones tab)
 2. Scroll to "Best Meeting Time Finder"
@@ -370,6 +370,6 @@ Stop playing timezone tetris. Let GeoSyncX find the best meeting times for you:
 *Finding the perfect meeting time shouldn't take longer than the meeting itself.*
 
 **Related Tools:**
-- [Compare Times Across Multiple Timezones](https://www.geosyncx.com)
-- [Schedule Meetings with Google Calendar Integration](https://www.geosyncx.com)
-- [Search Timezones by Phone Code](https://www.geosyncx.com)
+- [Compare Times Across Multiple Timezones](/command-center)
+- [Schedule Meetings with Google Calendar Integration](/command-center)
+- [Search Timezones by Phone Code](/command-center)

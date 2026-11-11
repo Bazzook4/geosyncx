@@ -12,7 +12,7 @@
     "generate:time": "node scripts/generate-converter-pages.mjs",
     "predeploy": "rm -rf dist && npm run build && touch dist/.nojekyll && echo www.geosyncx.com > dist/CNAME",
     "deploy": "gh-pages -d dist -b gh-pages",
-    "generate:site": "node scripts/generate-site-pages.mjs",
+    "generate:site": "node scripts/generate-site-pages.mjs && node scripts/generate-blog-pages.mjs",
     "generate": "npm run generate:site"
   },
   "dependencies": {

@@ -257,9 +257,9 @@ Perfect for searches like:
 
 Stop guessing what time it is based on phone numbers. Use GeoSyncX's phone code timezone search:
 
-👉 **[Launch Phone Code Timezone Finder](https://www.geosyncx.com)**
+👉 **[Launch Phone Code Timezone Finder](/command-center)**
 
-1. Click "Timezones" tab
+1. Open the [Command Center](/command-center)
 2. Enter any country calling code (like +91, +44, +1)
 3. Instantly see all timezones for that country
 4. Add to your comparison list with one click
@@ -271,6 +271,6 @@ No signup. No cost. No hassle.
 *Turn phone numbers into timezone insights in seconds.*
 
 **Related Features:**
-- [Compare Multiple Timezones](https://www.geosyncx.com)
-- [Schedule International Meetings](https://www.geosyncx.com)
-- [Find Best Meeting Times](https://www.geosyncx.com)
+- [Compare Multiple Timezones](/command-center)
+- [Schedule International Meetings](/command-center)
+- [Find Best Meeting Times](/command-center)

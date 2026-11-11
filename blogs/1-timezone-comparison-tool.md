@@ -87,8 +87,8 @@ Everything you need in one clear view.
 ## How to Use Time Comparison
 
 ### Step 1: Add Your First Timezone
-1. Open [GeoSyncX](https://www.geosyncx.com)
-2. Click on the "Timezones" tab
+1. Open [GeoSyncX](/command-center)
+2. Open the [Command Center](/command-center)
 3. Type a city name in the search box
 4. Click on the result to add it
 
@@ -206,7 +206,7 @@ This tool is perfect if you're searching for:
 
 Stop doing mental timezone math. Try GeoSyncX's Time Comparison feature today:
 
-👉 **[Launch GeoSyncX Time Comparison Tool](https://www.geosyncx.com)**
+👉 **[Launch GeoSyncX Time Comparison Tool](/command-center)**
 
 No signup required. No credit card. No download. Just open and start comparing timezones instantly.
 
@@ -215,6 +215,6 @@ No signup required. No credit card. No download. Just open and start comparing t
 *Working across timezones doesn't have to be complicated. GeoSyncX makes it simple.*
 
 **Related Tools:**
-- [Schedule Meetings Across Timezones](https://www.geosyncx.com) (Coming soon)
-- [Find Best Meeting Times](https://www.geosyncx.com) (Coming soon)
-- [Phone Code Timezone Search](https://www.geosyncx.com) (Coming soon)
+- [Schedule Meetings Across Timezones](/command-center) (Coming soon)
+- [Find Best Meeting Times](/command-center) (Coming soon)
+- [Phone Code Timezone Search](/command-center) (Coming soon)

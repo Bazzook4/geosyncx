@@ -178,3 +178,13 @@ ol li::marker{color:#14b8a6;font-weight:700}
 .tc-btn:hover{background:var(--pill-hover);color:var(--text)}
 .tc-btn.on{color:#fbbf24}
 @media(max-width:700px){.tc-when{grid-template-columns:1fr}}
+
+/* Blog articles (scripts/generate-blog-pages.mjs) */
+article .meta{color:var(--muted);font-size:.9rem;margin:-4px 0 20px}
+article pre{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:16px 0;font-size:.9rem;line-height:1.5}
+article code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+article :not(pre)>code{background:var(--chip);padding:1px 6px;border-radius:6px}
+article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+article .table-scroll{overflow-x:auto;margin:16px 0}
+article h2{margin-top:32px}
+article h3{margin-top:22px}
