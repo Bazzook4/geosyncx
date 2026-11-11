@@ -295,6 +295,11 @@ export const CONVERTER_ROUTES = {
       "National retail operations",
     ],
     bestTimes: "Near-perfect overlap during business hours with just 1 hour difference.",
+    tips: [
+      "The gap is always one hour, so most mistakes come from forgetting which side an invite was written in",
+      "Eastern teams finish an hour earlier, so book Central calls before 4 PM Central where possible",
+      "Write 'Eastern' and 'Central' in invites, not EST and CST, so the label is right all year",
+    ],
     relatedRoutes: ["cst-to-est", "est-to-pst", "cst-to-pst"],
   },
 
@@ -311,12 +316,18 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+5:30",
     timeDiff: "5.5 hours ahead",
     description: "GMT/UTC is 5.5 hours behind India Standard Time. When it's noon GMT, it's 5:30 PM in India.",
+    dstNote: "Neither GMT/UTC nor India observes daylight saving, so the 5.5 hour gap is constant all year. Only the UK itself moves to BST, which is not GMT.",
     useCases: [
       "Converting UTC timestamps to IST",
       "International event scheduling",
       "Server time to local time conversion",
     ],
     bestTimes: "GMT business hours (9 AM - 5 PM) correspond to IST 2:30 PM - 10:30 PM.",
+    tips: [
+      "GMT is not the same as UK time in summer: London is on BST (UTC+1) from late March to late October",
+      "UTC is the safest reference for logs, release windows and server schedules",
+      "Quote both zones in invites, for example 14:00 GMT / 19:30 IST, to avoid mistakes",
+    ],
     relatedRoutes: ["ist-to-gmt", "ist-to-london", "gmt-to-est"],
   },
 
@@ -332,12 +343,18 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+5:30",
     timeDiff: "10.5 hours ahead",
     description: "Eastern Time is 10.5 hours behind India Standard Time. When it's noon in New York, it's 10:30 PM in India.",
+    dstNote: "The US changes clocks on the second Sunday of March and first Sunday of November. India does not observe daylight saving, so the gap shrinks by an hour while the US is on summer time.",
     useCases: [
       "US East Coast with India offshore teams",
       "American companies with India operations",
       "US-India business development",
     ],
     bestTimes: "US morning (8-10 AM EST) aligns with India evening (6:30-8:30 PM IST).",
+    tips: [
+      "Check which 'E' you mean: EST is UTC-5 in winter, while EDT is UTC-4 in summer",
+      "A 9 AM New York call is 6:30 PM or 7:30 PM in India depending on the season",
+      "Late-evening IST calls are the norm for US-facing support, so protect the next morning for the team in India",
+    ],
     relatedRoutes: ["ist-to-est", "est-to-pst", "est-to-london"],
   },
 
@@ -353,6 +370,7 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+5:30",
     timeDiff: "13.5 hours ahead",
     description: "Pacific Time is 13.5 hours behind India Standard Time. When it's noon in San Francisco, it's 1:30 AM the next day in India.",
+    dstNote: "The US changes clocks on the second Sunday of March and first Sunday of November. India does not observe daylight saving, so the gap shrinks by an hour while the US is on summer time. The gap is 13.5 hours in winter and 12.5 hours in summer.",
     useCases: [
       "Silicon Valley with India engineering teams",
       "Bay Area startups with Bangalore offices",
@@ -378,11 +396,17 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+5:30",
     timeDiff: "11.5 hours ahead",
     description: "Central Time is 11.5 hours behind India Standard Time. When it's noon in Chicago, it's 11:30 PM in India.",
+    dstNote: "The US changes clocks on the second Sunday of March and first Sunday of November. India does not observe daylight saving, so the gap shrinks by an hour while the US is on summer time. The gap is 11.5 hours in winter and 10.5 hours in summer.",
     useCases: [
       "Dallas/Houston tech companies with India teams",
       "Midwest businesses with India operations",
     ],
     bestTimes: "CST morning (8-10 AM) aligns with IST evening (7:30-9:30 PM).",
+    tips: [
+      "Chicago mornings overlap with the Indian evening, around 7:30 to 9:30 PM IST",
+      "Texas, Illinois and most of the Midwest are on Central Time, but check the exact city",
+      "Share the date as well as the time, because India is often already on the next day",
+    ],
     relatedRoutes: ["ist-to-cst", "cst-to-est", "cst-to-pst"],
   },
 
@@ -399,12 +423,18 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+0/+1",
     timeDiff: "5 hours ahead",
     description: "Eastern Time is 5 hours behind London. When it's noon in New York, it's 5:00 PM in London.",
+    dstNote: "The US and UK change clocks on different dates: the US on the second Sunday of March, the UK on the last Sunday of March. For about three weeks in spring (and a week in autumn) the gap is one hour smaller than usual, so double-check calls in those weeks.",
     useCases: [
       "Wall Street with London financial markets",
       "US media with UK correspondents",
       "Transatlantic business partnerships",
     ],
     bestTimes: "EST morning (9 AM - 12 PM) overlaps with London afternoon (2 PM - 5 PM).",
+    tips: [
+      "New York mornings are London afternoons, which makes this one of the easiest transatlantic overlaps",
+      "Avoid late Friday afternoon in London, as the working week is ending there",
+      "Check the days around the clock changes in March and October before booking recurring calls",
+    ],
     relatedRoutes: ["london-to-est", "est-to-pst", "est-to-ist"],
   },
 
@@ -420,12 +450,18 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+0/+1",
     timeDiff: "8 hours ahead",
     description: "Pacific Time is 8 hours behind London. When it's noon in Los Angeles, it's 8:00 PM in London.",
+    dstNote: "The US and UK change clocks on different dates: the US on the second Sunday of March, the UK on the last Sunday of March. For about three weeks in spring (and a week in autumn) the gap is one hour smaller than usual, so double-check calls in those weeks. The usual gap is 8 hours.",
     useCases: [
       "Hollywood with UK film industry",
       "West Coast tech with London offices",
       "California businesses with UK partners",
     ],
     bestTimes: "PST early morning (8-10 AM) catches London late afternoon (4-6 PM).",
+    tips: [
+      "California to London leaves only a short window: 8 to 10 AM Pacific is 4 to 6 PM in London",
+      "Hold recurring calls early in the Pacific morning so London can finish its working day",
+      "Use UTC in the invite title if attendees are in several countries",
+    ],
     relatedRoutes: ["london-to-pst", "pst-to-est", "pst-to-ist"],
   },
 
@@ -442,12 +478,18 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT-5/-4",
     timeDiff: "5 hours behind",
     description: "GMT/UTC is 5 hours ahead of Eastern Standard Time. When it's noon GMT, it's 7:00 AM in New York.",
+    dstNote: "UTC/GMT never changes, but the US moves to daylight saving on the second Sunday of March and back on the first Sunday of November, so the gap is one hour smaller during US summer time.",
     useCases: [
       "Converting international event times to EST",
       "Server timestamps to local time",
       "Global coordination with US East Coast",
     ],
     bestTimes: "GMT afternoon aligns with EST morning business hours.",
+    tips: [
+      "GMT afternoons are New York mornings, which suits daily handovers",
+      "Remember New York is UTC-5 in winter and UTC-4 in summer",
+      "If the London side is on BST, use the London converter instead of GMT",
+    ],
     relatedRoutes: ["est-to-gmt", "gmt-to-ist", "gmt-to-pst"],
   },
 
@@ -463,12 +505,18 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT-8/-7",
     timeDiff: "2 hours behind",
     description: "Central Time is 2 hours ahead of Pacific Time. When it's noon in Chicago, it's 10:00 AM in Los Angeles.",
+    dstNote: "Both Central and Pacific Time follow the same US daylight saving dates, so the 2 hour gap stays constant all year.",
     useCases: [
       "Midwest to West Coast business coordination",
       "Dallas-LA business calls",
       "National retail operations",
     ],
     bestTimes: "Excellent overlap with just 2 hours difference.",
+    tips: [
+      "A 9 AM Pacific start is 11 AM Central, so Pacific teams should avoid very early starts for Central colleagues",
+      "Lunch hours barely overlap, so book calls either side of midday",
+      "Parts of the US, such as most of Arizona, do not change clocks, so confirm the city if the attendee is in the Southwest",
+    ],
     relatedRoutes: ["pst-to-cst", "cst-to-est", "cst-to-ist"],
   },
 
@@ -485,8 +533,14 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT+0",
     timeDiff: "5 hours ahead",
     description: "Eastern Time is 5 hours behind GMT/UTC. When it's 9 AM in New York, it's 2:00 PM GMT.",
+    dstNote: "UTC/GMT never changes, but the US moves to daylight saving on the second Sunday of March and back on the first Sunday of November, so the gap is one hour smaller during US summer time.",
     useCases: ["Converting New York times to UTC", "Server logs and timestamps", "Global event scheduling"],
     bestTimes: "EST morning (9 AM - 12 PM) is GMT afternoon (2 PM - 5 PM).",
+    tips: [
+      "New York to GMT is 5 hours in winter and 4 hours in US summer",
+      "New York mornings are GMT afternoons, so book before 12 PM Eastern",
+      "For UK colleagues in summer, use London time (BST) rather than GMT",
+    ],
     relatedRoutes: ["gmt-to-est", "est-to-london", "est-to-ist"],
   },
 
@@ -502,8 +556,14 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT-8/-7",
     timeDiff: "8 hours behind",
     description: "GMT/UTC is 8 hours ahead of Pacific Standard Time. When it's noon GMT, it's 4:00 AM in Los Angeles.",
+    dstNote: "UTC/GMT never changes, but the US moves to daylight saving on the second Sunday of March and back on the first Sunday of November, so the gap is one hour smaller during US summer time. The gap is 8 hours in winter and 7 hours in summer.",
     useCases: ["Converting UTC timestamps to California time", "Scheduling with West Coast teams", "Global product launches"],
     bestTimes: "GMT late afternoon (4 PM - 6 PM) is early morning on the US West Coast (8 AM - 10 AM).",
+    tips: [
+      "UTC late afternoon is early morning in California, so keep calls short and early for the US side",
+      "Pacific Time is UTC-8 in winter and UTC-7 in summer",
+      "Use UTC for release windows so both sides read the same time",
+    ],
     relatedRoutes: ["gmt-to-est", "pst-to-london", "pst-to-ist"],
   },
 
@@ -519,8 +579,14 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT-6/-5",
     timeDiff: "2 hours ahead",
     description: "Pacific Time is 2 hours behind Central Time. When it's noon in Los Angeles, it's 2:00 PM in Chicago.",
+    dstNote: "Both Pacific and Central Time follow the same US daylight saving dates, so the 2 hour gap stays constant all year.",
     useCases: ["West Coast to Midwest business calls", "National sales team scheduling", "Cross-country travel planning"],
     bestTimes: "Excellent overlap with just 2 hours difference.",
+    tips: [
+      "A 10 AM Pacific meeting is noon Central, so midday meetings suit both sides",
+      "Pacific afternoons run into the Central evening, so end calls by 3 PM Pacific",
+      "Parts of the US, such as most of Arizona, do not change clocks, so confirm the city if the attendee is in the Southwest",
+    ],
     relatedRoutes: ["cst-to-pst", "pst-to-est", "pst-to-ist"],
   },
 
@@ -536,8 +602,14 @@ export const CONVERTER_ROUTES = {
     toGMT: "GMT-5/-4",
     timeDiff: "1 hour ahead",
     description: "Central Time is 1 hour behind Eastern Time. When it's noon in Chicago, it's 1:00 PM in New York.",
+    dstNote: "Central and Eastern Time follow the same US daylight saving dates, so the 1 hour gap stays constant all year.",
     useCases: ["Midwest to East Coast business calls", "National broadcast schedules", "Domestic US travel"],
     bestTimes: "Almost complete overlap; just 1 hour apart.",
+    tips: [
+      "Eastern teams finish an hour earlier, so avoid booking Central calls after 4 PM",
+      "A 9 AM Central stand-up is 10 AM Eastern",
+      "Say 'Central' or 'Eastern' rather than 'CST' or 'EST' in invites, as the abbreviations change with daylight saving",
+    ],
     relatedRoutes: ["est-to-cst", "cst-to-pst", "cst-to-ist"],
   },
 
@@ -557,6 +629,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Sydney observes daylight saving (AEDT) from early October to early April, the opposite season to London and New York.",
     useCases: ["Working with Australian clients", "India-Australia offshore teams", "Student and family calls between India and Sydney"],
     bestTimes: "Indian morning (6:30 AM - 11:30 AM IST) overlaps with Sydney late morning to afternoon.",
+    tips: [
+      "Sydney is ahead of India by 4.5 or 5.5 hours, so the best slot is Indian morning and Sydney late morning",
+      "The southern summer starts when northern clocks go back, so the gap moves in October and April",
+      "Sydney, Melbourne and Canberra share a time zone, but Brisbane does not change clocks",
+    ],
     relatedRoutes: ["ist-to-london", "ist-to-singapore", "ist-to-dubai"],
   },
 
@@ -575,6 +652,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Neither India nor the UAE observes Daylight Saving Time, so the 1.5 hour gap is constant all year.",
     useCases: ["Indian professionals working in the UAE", "Business calls between India and Dubai", "Flight and travel planning"],
     bestTimes: "Business hours overlap almost entirely, with only a 1.5 hour shift.",
+    tips: [
+      "Dubai is only 1.5 hours behind India, so normal working hours overlap almost entirely",
+      "The UAE working week differs from India's in some organisations, so confirm weekend days",
+      "A 3 PM IST call is 1:30 PM in Dubai",
+    ],
     relatedRoutes: ["ist-to-london", "ist-to-singapore", "ist-to-sydney"],
   },
 
@@ -593,6 +675,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Neither India nor Singapore observes Daylight Saving Time, so the 2.5 hour gap is constant all year.",
     useCases: ["India-Singapore business calls", "Regional APAC team coordination", "Trading and fintech coordination"],
     bestTimes: "Large overlap; 9 AM - 3:30 PM IST covers 11:30 AM - 6 PM in Singapore.",
+    tips: [
+      "Singapore is 2.5 hours ahead, so a 10 AM IST call is 12:30 PM there",
+      "Lunch breaks differ, so avoid 12 to 1 PM Singapore time",
+      "Singapore has no daylight saving, so recurring calls never need to move",
+    ],
     relatedRoutes: ["ist-to-dubai", "ist-to-sydney", "ist-to-london"],
   },
 
@@ -694,6 +781,11 @@ export const CONVERTER_ROUTES = {
       "Expats calling family across the UK and the UAE",
     ],
     bestTimes: "UK morning (8:00 AM - 1:00 PM) is early afternoon to evening in Dubai, a good window for calls.",
+    tips: [
+      "Dubai is 4 hours ahead of London in winter and 3 hours in summer",
+      "UK mornings reach Dubai early afternoon, so book before 1 PM London",
+      "Check which day the weekend falls on if you are scheduling with UAE colleagues",
+    ],
     relatedRoutes: ["london-to-ist", "ist-to-dubai", "london-to-singapore", "london-to-sydney"],
   },
 
@@ -716,6 +808,11 @@ export const CONVERTER_ROUTES = {
       "Travel and family calls between the UK and Singapore",
     ],
     bestTimes: "The overlap is narrow: UK 8:00 AM - 10:00 AM is mid-afternoon to evening in Singapore.",
+    tips: [
+      "Singapore is 8 hours ahead of London in winter and 7 hours in summer",
+      "Use UK mornings and Singapore late afternoon for the main overlap",
+      "Alternate the slot between UK early starts and Singapore late finishes",
+    ],
     relatedRoutes: ["london-to-ist", "ist-to-singapore", "london-to-dubai", "london-to-sydney"],
   },
 
@@ -738,6 +835,11 @@ export const CONVERTER_ROUTES = {
       "Watching live sport and events across both time zones",
     ],
     bestTimes: "UK 8:00 AM - 10:00 AM is evening in Sydney, and UK evenings reach Sydney early morning.",
+    tips: [
+      "The overlap is small, so most calls mean an early start in the UK or an evening in Sydney",
+      "Check the gap in late March, early April and October, when the two countries change clocks on different dates",
+      "Include the date in both zones, because Sydney is usually already on the next day",
+    ],
     relatedRoutes: ["london-to-dubai", "london-to-singapore", "ist-to-sydney", "london-to-ist"],
   },
 
@@ -757,6 +859,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Neither the UAE nor India observes Daylight Saving Time, so the 1.5 hour gap is constant all year.",
     useCases: ["Indians working in the UAE calling home", "Business calls between Dubai and India", "Flight and remittance timing"],
     bestTimes: "Working hours overlap almost entirely, with only a 1.5 hour shift.",
+    tips: [
+      "India is 1.5 hours ahead, so a 10 AM Dubai call is 11:30 AM IST",
+      "Neither side changes clocks, so recurring invites stay correct all year",
+      "The half hour offset makes round numbers awkward, so write both times in the invite",
+    ],
     relatedRoutes: ["ist-to-dubai", "london-to-dubai", "singapore-to-ist", "ist-to-london"],
   },
 
@@ -775,6 +882,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Neither Singapore nor India observes Daylight Saving Time, so the 2.5 hour gap is constant all year.",
     useCases: ["Singapore teams working with India", "Fintech and trading coordination", "Family calls between Singapore and India"],
     bestTimes: "Singapore 10:30 AM - 6:00 PM maps to 8:00 AM - 3:30 PM IST, a large overlap.",
+    tips: [
+      "Singapore is 2.5 hours ahead of India, so a 9 AM IST call is 11:30 AM in Singapore",
+      "Neither side changes clocks, so recurring calls need no seasonal updates",
+      "Avoid the Singapore lunch hour, around 12 to 1:30 PM, for important discussions",
+    ],
     relatedRoutes: ["ist-to-singapore", "dubai-to-ist", "london-to-singapore", "sydney-to-ist"],
   },
 
@@ -793,6 +905,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Sydney observes daylight saving (AEDT) from early October to early April. India does not, so the gap is 5.5 hours in the southern summer and 4.5 hours in winter.",
     useCases: ["Australian offices working with India", "Indian students and families in Sydney calling home", "Cricket and event timing"],
     bestTimes: "Sydney 10:00 AM - 2:00 PM lines up with roughly 5:30 AM - 9:30 AM IST, so India usually works its early morning or Sydney its later day.",
+    tips: [
+      "India is 4.5 or 5.5 hours behind Sydney, so Sydney mornings often land very early in India",
+      "The gap changes in October and April when Sydney moves its clocks",
+      "A 2 PM Sydney call is 8:30 AM or 9:30 AM in India depending on the season",
+    ],
     relatedRoutes: ["ist-to-sydney", "london-to-sydney", "singapore-to-ist", "ist-to-london"],
   },
 
@@ -811,6 +928,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Canada's Eastern Time moves to daylight saving from the second Sunday of March to the first Sunday of November, reducing the gap to 9.5 hours.",
     useCases: ["Working with Canadian clients and employers", "Indian students and families in Toronto", "Scheduling interviews and immigration appointments"],
     bestTimes: "Evening in India (7:00 PM - 10:30 PM IST) is morning in Toronto (8:30 AM - 12:00 PM).",
+    tips: [
+      "Toronto is 10.5 hours behind India in winter and 9.5 in summer",
+      "Indian evenings line up with Toronto mornings, so ask Toronto to join before noon",
+      "Toronto uses Eastern Time, the same as New York",
+    ],
     relatedRoutes: ["ist-to-est", "ist-to-pst", "ist-to-london", "est-to-ist"],
   },
 
@@ -829,6 +951,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Neither India nor Japan observes Daylight Saving Time, so the 3.5 hour gap is constant all year.",
     useCases: ["India-Japan business and engineering teams", "Students and professionals moving to Japan", "Trade and manufacturing coordination"],
     bestTimes: "India 6:30 AM - 1:30 PM IST covers Tokyo 10:00 AM - 5:00 PM.",
+    tips: [
+      "Tokyo is 3.5 hours ahead of India, so most of the working day overlaps",
+      "Neither country observes daylight saving, so the offset never changes",
+      "Check Japanese public holidays, such as Golden Week in late April and early May, before scheduling",
+    ],
     relatedRoutes: ["ist-to-singapore", "ist-to-hongkong", "ist-to-sydney", "ist-to-london"],
   },
 
@@ -847,6 +974,11 @@ export const CONVERTER_ROUTES = {
     dstNote: "Neither India nor Hong Kong observes Daylight Saving Time, so the 2.5 hour gap is constant all year.",
     useCases: ["Trade and sourcing calls with Hong Kong", "Finance and market coordination", "Business travel planning"],
     bestTimes: "India 7:00 AM - 3:30 PM IST covers Hong Kong 9:30 AM - 6:00 PM.",
+    tips: [
+      "Hong Kong is 2.5 hours ahead of India, so most business hours overlap",
+      "A 10 AM IST call is 12:30 PM in Hong Kong",
+      "Neither place changes clocks, so recurring invites stay the same all year",
+    ],
     relatedRoutes: ["ist-to-singapore", "ist-to-tokyo", "ist-to-dubai", "ist-to-london"],
   },
 };
