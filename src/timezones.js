@@ -1,5 +1,6 @@
 // /src/timezones.js
 import { getTimeZones } from '@vvo/tzdb';
+import { DateTime } from 'luxon';
 const timeZones = getTimeZones();
 
 /** Normalize legacy timezone names to modern IANA names */
@@ -28,6 +29,30 @@ function pickCity(tz) {
   return tz.name.split('/').pop().replace(/_/g, ' ');
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Does this zone use daylight saving this year, and in which months do clocks change?
+ *  Steps month by month, then narrows each offset change down to the exact day. */
+function dstSummary(zone) {
+  const year = new Date().getFullYear();
+  let startMonth = null;
+  let endMonth = null;
+  let prev = DateTime.fromObject({ year, month: 1, day: 1, hour: 12 }, { zone });
+  if (!prev.isValid) return { observesDst: false, dstMonths: null };
+  for (let i = 0; i < 12; i++) {
+    const cur = prev.plus({ months: 1 });
+    if (cur.offset !== prev.offset) {
+      let day = prev.plus({ days: 1 });
+      while (day.offset === prev.offset) day = day.plus({ days: 1 });
+      if (day.offset > prev.offset && startMonth === null) startMonth = day.month - 1;
+      if (day.offset < prev.offset && endMonth === null) endMonth = day.month - 1;
+    }
+    prev = cur;
+  }
+  if (startMonth === null || endMonth === null) return { observesDst: false, dstMonths: null };
+  return { observesDst: true, dstMonths: `${MONTHS[startMonth]}–${MONTHS[endMonth]}` };
+}
+
 /** One entry per IANA timezone */
 export const timezoneData = timeZones.map((tz) => ({
   city: pickCity(tz),
@@ -35,6 +60,7 @@ export const timezoneData = timeZones.map((tz) => ({
   gmt: toGmtString(tz.currentTimeOffsetInMinutes),
   value: tz.name, // e.g., "Asia/Kolkata"
   countryCode: tz.countryCode,
+  ...dstSummary(tz.name), // observesDst, dstMonths ("Mar–Nov")
 }));
 
 /** Optional: one primary entry per country (first seen) */

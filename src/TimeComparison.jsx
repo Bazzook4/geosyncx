@@ -76,6 +76,68 @@ function hourStatus(local, hours) {
   return { label: local.hour * 60 + local.minute < s ? "Early" : "Late", tone: "warn" };
 }
 
+// Daylight saving: find the days in a year when a zone's UTC offset changes.
+// Checks noon each day, so the reported date is the day the clocks change (they change overnight).
+const dstYearCache = new Map();
+function dstTransitions(zone, year) {
+  const key = `${zone}|${year}`;
+  if (dstYearCache.has(key)) return dstYearCache.get(key);
+  const out = [];
+  let prev = DateTime.fromObject({ year: year - 1, month: 12, day: 31, hour: 12 }, { zone });
+  if (prev.isValid) {
+    for (let d = prev.plus({ days: 1 }); d.year === year; d = d.plus({ days: 1 })) {
+      if (d.offset !== prev.offset) {
+        const shift = d.offset - prev.offset;
+        // Clocks forward = DST starts; clocks back = DST ends
+        out.push({ date: d.startOf("day"), type: shift > 0 ? "start" : "end", shift });
+      }
+      prev = d;
+    }
+  }
+  dstYearCache.set(key, out);
+  return out;
+}
+
+const fmtShift = (min) => {
+  const abs = Math.abs(min);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return `${min > 0 ? "+" : "−"}${h ? `${h}h` : ""}${m ? `${m}m` : ""}`;
+};
+
+// DST summary for a zone around a date (yyyy-MM-dd). Null when the zone has no DST that year.
+function dstInfo(zone, isoDate) {
+  if (!zone || !isoDate) return null;
+  const ref = DateTime.fromISO(isoDate, { zone }).set({ hour: 12 });
+  if (!ref.isValid) return null;
+  const thisYear = dstTransitions(zone, ref.year);
+  if (thisYear.length === 0) return null;
+  const start = thisYear.find((t) => t.type === "start");
+  const end = thisYear.find((t) => t.type === "end");
+  const next = [...thisYear, ...dstTransitions(zone, ref.year + 1)].find((t) => t.date > ref.startOf("day"));
+  const daysToNext = next ? Math.round(next.date.diff(ref.startOf("day"), "days").days) : null;
+  return {
+    active: ref.isInDST,
+    months: start && end ? `${start.date.toFormat("MMM")}–${end.date.toFormat("MMM")}` : null,
+    start,
+    end,
+    next,
+    daysToNext,
+    soon: daysToNext !== null && daysToNext <= 14,
+  };
+}
+
+function dstTooltip(city, info) {
+  const lines = [`${city} uses daylight saving time.`];
+  if (info.start) lines.push(`Starts ${info.start.date.toFormat("ccc, d MMM yyyy")}: clocks go forward ${fmtShift(info.start.shift)}.`);
+  if (info.end) lines.push(`Ends ${info.end.date.toFormat("ccc, d MMM yyyy")}: clocks go back ${fmtShift(info.end.shift).slice(1)}.`);
+  lines.push(info.active ? "On the selected date, DST is in effect." : "On the selected date, standard time is in effect.");
+  if (info.next) {
+    lines.push(`Next change: ${info.next.date.toFormat("d MMM yyyy")} (${info.daysToNext === 0 ? "that day" : `in ${info.daysToNext} day${info.daysToNext === 1 ? "" : "s"}`}). Times are adjusted automatically.`);
+  }
+  return lines.join("\n");
+}
+
 // 24 hour tiles in a row. Every strip starts at midnight of the primary date, so columns line up
 // across rows. One tab stop per strip (the selected hour); Left/Right/Home/End move between hours.
 // `tiles` is 24 items of { kind, text, label }; kind drives the colour, label is the tooltip/aria text,
@@ -341,7 +403,9 @@ export default function TimeComparison({
           tz.city.toLowerCase().includes(q) ||
           tz.country.toLowerCase().includes(q) ||
           tz.value.toLowerCase().includes(q) ||
-          tz.gmt.toLowerCase().includes(q)
+          tz.gmt.toLowerCase().includes(q) ||
+          // "dst" or "daylight" lists every place that uses daylight saving
+          (tz.observesDst && (q === "dst" || "daylight saving".startsWith(q) && q.length >= 4))
       );
 
       // Merge without duplicates
@@ -590,11 +654,21 @@ export default function TimeComparison({
                     {tz.city}, {tz.country} ({tz.gmt}) —{" "}
                     <span className={`text-xs ${mutedClass}`}>{tz.value}</span>
                   </span>
-                  {phoneCodeForTz && (
-                    <span className={`text-xs font-mono px-2 py-0.5 rounded ${darkMode ? "bg-white/10" : "bg-gray-200"}`}>
-                      {phoneCodeForTz}
-                    </span>
-                  )}
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    {tz.observesDst && (
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded ${darkMode ? "bg-sky-500/20 text-sky-300" : "bg-sky-500/15 text-sky-800"}`}
+                        title={`Uses daylight saving time: clocks go forward in ${tz.dstMonths.split("–")[0]} and back in ${tz.dstMonths.split("–")[1]}.`}
+                      >
+                        DST <span className="hidden sm:inline opacity-80">· {tz.dstMonths}</span>
+                      </span>
+                    )}
+                    {phoneCodeForTz && (
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded ${darkMode ? "bg-white/10" : "bg-gray-200"}`}>
+                        {phoneCodeForTz}
+                      </span>
+                    )}
+                  </span>
                 </button>
               );
             })}
@@ -771,6 +845,7 @@ export default function TimeComparison({
                 const timezone = timezoneData.find((zone) => zone.value === tz);
                 const converted = convertTime(tz);
                 const status = converted ? hourStatus(convertedLocal(tz), workHours[tz]) : null;
+                const dst = dstInfo(tz, selectedDate);
 
                 return (
                   <Fragment key={tz}>
@@ -837,6 +912,23 @@ export default function TimeComparison({
                             aria-label={`Calling code ${getPhoneCode(timezone)}`}
                           >
                             {getPhoneCode(timezone)}
+                          </span>
+                        )}
+                        {dst && (
+                          <span
+                            className={`text-xs px-2 py-1 rounded-full shrink-0 cursor-help ${
+                              dst.soon
+                                ? darkMode ? "bg-amber-500/20 text-amber-300" : "bg-amber-500/20 text-amber-900"
+                                : dst.active
+                                  ? darkMode ? "bg-sky-500/20 text-sky-300" : "bg-sky-500/15 text-sky-800"
+                                  : chipClass
+                            }`}
+                            title={dstTooltip(timezone?.city || tz, dst)}
+                            aria-label={dstTooltip(timezone?.city || tz, dst)}
+                          >
+                            {dst.soon && dst.next
+                              ? `Clocks ${fmtShift(dst.next.shift)} ${dst.next.date.toFormat("d MMM")}`
+                              : <>DST {dst.active ? "on" : "off"}{dst.months && <span className="hidden sm:inline opacity-80"> · {dst.months}</span>}</>}
                           </span>
                         )}
                       </div>
