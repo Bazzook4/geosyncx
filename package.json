@@ -21,6 +21,7 @@
     "@vvo/tzdb": "^6.183.0",
     "awesome-phonenumber": "^7.7.0",
     "chrono-node": "^2.8.4",
+    "d3-geo": "^3.1.2",
     "libphonenumber-js": "^1.12.15",
     "luxon": "^3.7.2",
     "react": "^19.0.0",
@@ -29,7 +30,9 @@
     "react-icons": "^5.5.0",
     "react-router-dom": "^7.13.0",
     "tailwindcss": "^4.0.12",
-    "uuid": "^13.0.0"
+    "topojson-client": "^3.1.0",
+    "uuid": "^13.0.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",

@@ -1,8 +1,11 @@
 // /src/TimeComparison.jsx
-import { useState, useEffect, useMemo, useRef, useCallback, memo, Fragment } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback, memo, Fragment, lazy, Suspense } from "react";
 import { DateTime } from "luxon";
 import { timezoneData } from "./timezones.js";
 import { DEFAULT_WORK_HOURS } from "./workHours.js";
+
+// Map + its world data are heavy; load them only when the section renders
+const ZoneMap = lazy(() => import("./ZoneMap.jsx"));
 import { TrashIcon, PhoneIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 import { StarIcon as StarIconOutline } from "@heroicons/react/24/outline";
 import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
@@ -1061,6 +1064,17 @@ export default function TimeComparison({
               </a>
             </div>
           </div>
+        )}
+
+        {sortedTimezones.length > 0 && (
+          <Suspense fallback={<div className={`mt-4 text-sm ${mutedClass}`}>Loading map…</div>}>
+            <ZoneMap
+              zones={sortedTimezones}
+              primaryZone={primaryZone}
+              at={primaryZone ? convertedLocal(primaryZone) : null}
+              darkMode={darkMode}
+            />
+          </Suspense>
         )}
       </div>
     </div>
