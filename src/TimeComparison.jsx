@@ -311,7 +311,6 @@ export default function TimeComparison({
   const mutedClass = darkMode ? "text-slate-300" : "text-slate-600";
   const iconBtn =
     "inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400";
-  const chipClass = darkMode ? "bg-white/10 text-white" : "bg-white/80 text-gray-900";
 
   // Clear old cached date (one-time cleanup)
   useEffect(() => {
@@ -850,18 +849,18 @@ export default function TimeComparison({
                 return (
                   <Fragment key={tz}>
                   <tr
-                    className={`${rowHoverClass} transition xl:border-b xl:border-white/10 ${tz === primaryZone ? (darkMode ? "bg-white/5" : "bg-sky-500/5") : ""}`}
+                    className={`group ${rowHoverClass} transition xl:border-b xl:border-white/10 ${tz === primaryZone ? (darkMode ? "bg-white/5" : "bg-sky-500/5") : ""}`}
                   >
                     <td className="p-2 md:w-[58%] xl:w-auto w-[50%]">
                       <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex items-center shrink-0">
                         <button
                           onClick={() => setAsPrimary(tz)}
                           type="button"
                           className={`${iconBtn} ${
                             tz === primaryZone
                               ? "text-yellow-500 hover:text-yellow-400"
-                              : darkMode ? "text-slate-300 hover:text-yellow-400" : "text-slate-600 hover:text-yellow-600"
+                              : darkMode ? "text-slate-400 hover:text-yellow-400" : "text-slate-500 hover:text-yellow-600"
                           } transition-all transform hover:scale-110 active:scale-95`}
                           aria-label={
                             tz === primaryZone
@@ -869,7 +868,7 @@ export default function TimeComparison({
                               : `Set ${timezone?.city || tz} as primary timezone`
                           }
                           aria-pressed={tz === primaryZone}
-                          title={tz === primaryZone ? "Primary Timezone" : "Set as Primary Timezone"}
+                          title={tz === primaryZone ? "Primary timezone" : "Set as primary timezone"}
                         >
                           {tz === primaryZone ? (
                             <StarIconSolid className="w-5 h-5" aria-hidden="true" />
@@ -877,93 +876,89 @@ export default function TimeComparison({
                             <StarIconOutline className="w-5 h-5" aria-hidden="true" />
                           )}
                         </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setSelectedZones((prev) => prev.filter((zone) => zone !== tz))
-                          }
-                          disabled={tz === primaryZone}
-                          className={`${iconBtn} ${darkMode ? "text-rose-300 hover:text-rose-200" : "text-rose-700 hover:text-rose-600"} transition-transform transform hover:scale-110 active:scale-95 motion-reduce:transform-none disabled:opacity-40 disabled:hover:scale-100 disabled:cursor-not-allowed`}
-                          aria-label={tz === primaryZone ? `${timezone?.city || tz} is primary; set another city as primary to remove it` : `Remove ${timezone?.city || tz}`}
-                          title={tz === primaryZone ? "Set another city as primary to remove this one" : "Remove Timezone"}
-                        >
-                          <TrashIcon className="w-5 h-5" aria-hidden="true" />
-                        </button>
+                        {tz === primaryZone ? (
+                          // Primary can't be removed: keep the space so names stay aligned
+                          <span className={`${iconBtn} invisible`} aria-hidden="true">
+                            <TrashIcon className="w-5 h-5" />
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSelectedZones((prev) => prev.filter((zone) => zone !== tz))
+                            }
+                            className={`${iconBtn} ${darkMode ? "text-slate-400 hover:text-rose-300" : "text-slate-500 hover:text-rose-700"} md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition motion-reduce:transform-none hover:scale-110 active:scale-95`}
+                            aria-label={`Remove ${timezone?.city || tz}`}
+                            title="Remove timezone"
+                          >
+                            <TrashIcon className="w-5 h-5" aria-hidden="true" />
+                          </button>
+                        )}
                       </div>
-                      <div className="flex flex-nowrap items-center gap-x-2 min-w-0 whitespace-nowrap">
-                        <p className="font-medium shrink-0" title={timezone?.gmt || undefined}>
+                      <div className="min-w-0">
+                        <p className="font-medium truncate" title={timezone?.gmt || undefined}>
                           {timezone?.city || tz}
-                          {tz === primaryZone && (
-                            <span className={`ml-2 text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 inline-block ${darkMode ? "text-yellow-300" : "text-yellow-800"}`}>
-                              Primary
-                            </span>
-                          )}
+                          {tz === primaryZone && <span className="sr-only"> (primary)</span>}
                         </p>
-                        <p
-                          className={`text-sm truncate ${mutedClass}`}
-                          title={timezone?.country || undefined}
-                        >
-                          {timezone?.country || ""}
+                        <p className={`text-xs truncate ${mutedClass}`}>
+                          {[
+                            timezone?.country && (
+                              <span key="c" title={timezone.country}>{timezone.country}</span>
+                            ),
+                            getPhoneCode(timezone) && (
+                              <span key="p" className="font-mono" title={`Calling code for ${timezone.country}`}>
+                                {getPhoneCode(timezone)}
+                              </span>
+                            ),
+                            dst && (
+                              <span
+                                key="d"
+                                className={`cursor-help ${dst.soon ? (darkMode ? "text-amber-300 font-semibold" : "text-amber-800 font-semibold") : ""}`}
+                                title={`${dstTooltip(timezone?.city || tz, dst)}${dst.months ? ` (${dst.months})` : ""}`}
+                              >
+                                {dst.soon && dst.next
+                                  ? `Clocks ${fmtShift(dst.next.shift)} ${dst.next.date.toFormat("d MMM")}`
+                                  : `DST ${dst.active ? "on" : "off"}`}
+                              </span>
+                            ),
+                          ]
+                            .filter(Boolean)
+                            .flatMap((el, i) => (i === 0 ? [el] : [<span key={`s${i}`} aria-hidden="true"> · </span>, el]))}
                         </p>
-                        {getPhoneCode(timezone) && (
-                          <span
-                            className={`text-xs font-mono px-2 py-1 rounded-full shrink-0 ${chipClass}`}
-                            title={`Calling code for ${timezone.country}`}
-                            aria-label={`Calling code ${getPhoneCode(timezone)}`}
-                          >
-                            {getPhoneCode(timezone)}
-                          </span>
-                        )}
-                        {dst && (
-                          <span
-                            className={`text-xs px-2 py-1 rounded-full shrink-0 cursor-help ${
-                              dst.soon
-                                ? darkMode ? "bg-amber-500/20 text-amber-300" : "bg-amber-500/20 text-amber-900"
-                                : dst.active
-                                  ? darkMode ? "bg-sky-500/20 text-sky-300" : "bg-sky-500/15 text-sky-800"
-                                  : chipClass
-                            }`}
-                            title={dstTooltip(timezone?.city || tz, dst)}
-                            aria-label={dstTooltip(timezone?.city || tz, dst)}
-                          >
-                            {dst.soon && dst.next
-                              ? `Clocks ${fmtShift(dst.next.shift)} ${dst.next.date.toFormat("d MMM")}`
-                              : <>DST {dst.active ? "on" : "off"}{dst.months && <span className="hidden sm:inline opacity-80"> · {dst.months}</span>}</>}
-                          </span>
-                        )}
                       </div>
                       </div>
                     </td>
                     <td className="p-2 md:w-[42%] xl:w-auto w-[50%]">
-                      <div className="flex flex-wrap items-baseline gap-x-2 whitespace-nowrap">
+                      <div className="whitespace-nowrap">
                         {converted ? (
                           <>
-                            <span className="text-2xl font-semibold tabular-nums">
+                            <p className="text-2xl font-semibold tabular-nums leading-tight">
                               {converted.time} {converted.ampm}
-                            </span>
-                            {status && (
-                              <span className={`text-xs font-semibold px-1.5 py-0.5 rounded ${
-                                status.tone === "ok"
-                                  ? darkMode ? "bg-emerald-500/20 text-emerald-300" : "bg-emerald-600/15 text-emerald-800"
-                                  : status.tone === "warn"
-                                    ? darkMode ? "bg-amber-500/20 text-amber-300" : "bg-amber-500/20 text-amber-900"
-                                    : darkMode ? "bg-white/10 text-slate-300" : "bg-slate-200 text-slate-700"
-                              }`}>
-                                {status.label}
-                              </span>
-                            )}
-                            <span className={`text-xs ${mutedClass}`}>
-                              {converted.date}
-                              {converted.dayDiff !== 0 && (
-                                <span className={`ml-1 px-1.5 py-0.5 rounded text-xs font-semibold ${
-                                  converted.dayDiff > 0
-                                    ? darkMode ? "bg-sky-500/20 text-sky-300" : "bg-sky-500/20 text-sky-800"
-                                    : darkMode ? "bg-rose-500/20 text-rose-300" : "bg-rose-500/20 text-rose-800"
+                            </p>
+                            <p className={`text-xs ${mutedClass}`}>
+                              {status && (
+                                <span className={`font-semibold ${
+                                  status.tone === "ok"
+                                    ? darkMode ? "text-emerald-300" : "text-emerald-700"
+                                    : status.tone === "warn"
+                                      ? darkMode ? "text-amber-300" : "text-amber-800"
+                                      : ""
                                 }`}>
-                                  {converted.dayDiff > 0 ? `+${converted.dayDiff}d` : `${converted.dayDiff}d`}
+                                  {status.label}
                                 </span>
                               )}
-                            </span>
+                              {status && <span aria-hidden="true"> · </span>}
+                              {converted.date}
+                              {converted.dayDiff !== 0 && (
+                                <span className={`ml-1 font-semibold ${
+                                  converted.dayDiff > 0
+                                    ? darkMode ? "text-sky-300" : "text-sky-700"
+                                    : darkMode ? "text-rose-300" : "text-rose-700"
+                                }`}>
+                                  ({converted.dayDiff > 0 ? `+${converted.dayDiff}d` : `${converted.dayDiff}d`})
+                                </span>
+                              )}
+                            </p>
                           </>
                         ) : (
                           <span className={`text-sm ${mutedClass}`}>Enter a time above</span>
